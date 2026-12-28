@@ -281,11 +281,9 @@ class GNN(torch.nn.Module):
         elif self.JK == "last":
             node_representation = h_list[-1]
         elif self.JK == "max":
-            h_list = [h.unsqueeze_(0) for h in h_list]
-            node_representation = torch.max(torch.cat(h_list, dim = 0), dim = 0)[0]
+            node_representation = torch.max(torch.stack(h_list, dim = 0), dim = 0)[0]
         elif self.JK == "sum":
-            h_list = [h.unsqueeze_(0) for h in h_list]
-            node_representation = torch.sum(torch.cat(h_list, dim = 0), dim = 0)[0]
+            node_representation = torch.sum(torch.stack(h_list, dim = 0), dim = 0)
 
         return node_representation
 
